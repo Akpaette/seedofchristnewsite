@@ -20,7 +20,6 @@ export type Database = {
           id: number
           ip_hash: string
         }
-        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -58,7 +57,6 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
-        ComputedFields: never
         Insert: {
           audio_url?: string | null
           category?: string | null
@@ -115,7 +113,6 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
-        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
