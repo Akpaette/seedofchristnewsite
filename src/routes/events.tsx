@@ -32,8 +32,9 @@ function EventsPage() {
   return (
     <Page className="max-w-6xl">
       <SectionHead as="h1" label="Gather with us" title="Recurring Events" sub="Our regular gatherings across headquarters and branches. Countdowns follow West Africa Time." />
-      {upcoming && <p className="font-label mb-8 border-l-2 border-gold px-4 py-2 text-xs font-semibold uppercase text-gold" aria-live="polite">Up Next · {upcoming.event.name} · {upcoming.scheduleLabel}</p>}
-      {!upcoming && <p role="status" className="mb-8 border-y border-line py-5 text-center">No upcoming gatherings are scheduled.</p>}
+      {!now && <p role="status" className="mb-8 border-y border-line py-5 text-center">Checking upcoming gatherings…</p>}
+      {now && upcoming && <p className="font-label mb-8 border-l-2 border-gold px-4 py-2 text-xs font-semibold uppercase text-gold" aria-live="polite" aria-atomic="true">Up Next · {upcoming.event.name} · {upcoming.scheduleLabel}</p>}
+      {now && !upcoming && <p role="status" className="mb-8 border-y border-line py-5 text-center">No upcoming gatherings are scheduled.</p>}
       <div className="grid gap-px bg-line/25 md:grid-cols-2">
         {EVENTS.map((event, index) => {
           const occurrences = [

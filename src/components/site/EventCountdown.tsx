@@ -28,7 +28,7 @@ export function EventCountdown({ kind, target, exactTime, label = "Next gatherin
         <span className="font-label text-[0.68rem] font-semibold uppercase text-gold">{label}</span>
         {!exactTime && <span className="text-xs text-porcelain/55">Time not supplied</span>}
       </div>
-      <div className="grid grid-cols-4 gap-2" aria-label={accessibleLabel} aria-live="off">
+      <div role="timer" className="grid grid-cols-4 gap-2" aria-label={accessibleLabel} aria-live="off">
         {([
           ["Days", parts.days],
           ["Hours", parts.hours],

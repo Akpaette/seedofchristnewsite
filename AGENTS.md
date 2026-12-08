@@ -14,3 +14,6 @@
 - Target self-hosted production builds through Nitro's Netlify preset; this preserves TanStack Start server rendering and file-based routes.
 - Store testimony submissions in Lovable Cloud with public reads limited to published records; this preserves moderation and keeps contact details private.
 - Keep public-only server functions independent from browser auth middleware; this prevents public pages from requiring client-side backend variables.
+- Keep recurring-event selection in the shared event library so Home and Events always identify the same next gathering.
+- Keep business-rule tests on Bun's built-in test runner so checks use the repository's existing package manager without extra dependencies.
+- Keep confirmed branch and giving details in focused source modules so every page uses one canonical set of values.

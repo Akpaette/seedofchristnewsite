@@ -39,7 +39,7 @@ function Index() {
         <div className="relative mx-auto w-full max-w-7xl text-center">
           <Label dark>Official website · Ibadan, Nigeria · Worldwide</Label>
           <Display as="h1" className="mx-auto mt-6 max-w-6xl text-5xl sm:text-7xl md:text-8xl lg:text-9xl" color="var(--color-porcelain)">
-            Seed <em className="font-normal text-gold">of</em> Christ<br /><span className="mt-3 block text-3xl sm:text-5xl md:text-6xl">Golden Church Worldwide</span>
+            Seed <em className="font-normal text-gold">of</em> Christ<br /><span className="mt-3 block text-3xl sm:text-5xl md:text-6xl"><span className="text-gold">Golden</span> Church Worldwide</span>
           </Display>
           <div className="mx-auto mt-10 max-w-2xl border-t border-gold/35 pt-8">
             <p className="text-paper mx-auto max-w-xl text-base leading-8 opacity-80 md:text-lg">
@@ -56,6 +56,16 @@ function Index() {
       </section>
 
       <UpNextPanel />
+
+      <section aria-labelledby="annual-theme-heading" className="relative isolate overflow-hidden border-y border-gold/35 bg-charcoal px-5 py-14 text-porcelain md:px-8 md:py-20">
+        <div aria-hidden="true" className="theme-banner-beam" />
+        <div className="relative mx-auto max-w-7xl">
+          <Label dark>This year&apos;s theme</Label>
+          <Display as="h2" className="max-w-4xl text-5xl sm:text-6xl md:text-8xl" color="var(--color-porcelain)">
+            <span id="annual-theme-heading">Forward <span className="text-gold">ever</span></span>
+          </Display>
+        </div>
+      </section>
 
       <section className="bg-ink px-5 pb-20 md:px-8"><div className="mx-auto max-w-7xl"><div className="mb-5 flex items-end justify-between gap-4 border-b border-porcelain/15 pb-4"><div><Label dark>Church life</Label><p className="text-sm text-porcelain/55">Worship, fellowship and mission</p></div></div><PhotoReel /></div></section>
 

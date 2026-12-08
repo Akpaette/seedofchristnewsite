@@ -14,3 +14,9 @@
 - [x] Add official social links and equal-size app-store badge treatments
 - [x] Refine the gold accent without changing the established editorial design
 - [x] Verify navigation, forms, moderation rules, links, responsive layouts, and production build
+- [ ] Replace testimony submissions with an email-only reviewed process and remove obsolete public upload/detail endpoints
+- [ ] Add the animated “Forward ever” theme banner and verify shared dynamic Up Next behavior
+- [ ] Confirm branch filtering, 7:30 AM display, church-office contact, and all three official giving accounts
+- [ ] Keep Watch Live on verified store fallbacks and document the app-side linking needed for installed-app launch
+- [ ] Replace outdated framework/deployment guidance with accurate Netlify-only instructions; audit tracked secrets and domain status
+- [ ] Run focused rule tests, production preview checks, responsive route QA, and review SEO metadata

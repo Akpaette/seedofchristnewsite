@@ -31,10 +31,8 @@ function nextWeekday(now: Date, weekday: number, hour?: number) {
   const p = lagosParts(now);
   const targetHour = hour ?? 0;
   let days = (weekday - p.day + 7) % 7;
-  const todayHasPassed =
-    days === 0 &&
-    (p.hour > targetHour ||
-      (p.hour === targetHour && (p.minute > 0 || p.second > 0)));
+  const todayOccurrence = lagosDate(p.year, p.month, p.date, targetHour);
+  const todayHasPassed = days === 0 && todayOccurrence.getTime() <= now.getTime();
   if (todayHasPassed) days = 7;
   return lagosDate(p.year, p.month, p.date + days, targetHour);
 }
@@ -56,7 +54,7 @@ function firstThreeDays(now: Date) {
   const p = lagosParts(now);
   if (p.date <= 3) {
     const today = lagosDate(p.year, p.month, p.date);
-    if (now.getTime() <= today.getTime()) return today;
+    if (now.getTime() < today.getTime()) return today;
     if (p.date < 3) return lagosDate(p.year, p.month, p.date + 1);
   }
   return lagosDate(p.year, p.month + 1, 1);
@@ -65,7 +63,7 @@ function firstThreeDays(now: Date) {
 function monthlyDate(now: Date, getter: (year: number, month: number) => Date) {
   const p = lagosParts(now);
   const current = getter(p.year, p.month);
-  return current.getTime() >= now.getTime() ? current : getter(p.year, p.month + 1);
+  return current.getTime() > now.getTime() ? current : getter(p.year, p.month + 1);
 }
 
 export function nextOccurrence(kind: RecurrenceKind, now = new Date()) {

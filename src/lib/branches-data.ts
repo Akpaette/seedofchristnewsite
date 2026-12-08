@@ -14,6 +14,9 @@ export type Branch = {
 
 const NG = "Nigeria";
 
+export const BRANCH_SERVICE_TIME = "7:30 AM";
+export const BRANCH_CONTACT_EMAIL = "admin@seedofchrist.org";
+
 export const BRANCHES: Branch[] = [
   { name: "Abule Egba", address: "Seed of Christ Golden Church, Abule-Egba, Sebioba Aderupoko Transformers, Abule-Egba, Lagos State.", state: "Lagos", country: NG },
   { name: "Abuja Branch 1", address: "Seed of Christ Golden Church, Dutse, Behind Garden Hotel, New Life Junction, Dutse, Abuja." },
