@@ -21,8 +21,6 @@ import { Route as PrayerRouteImport } from './routes/prayer'
 import { Route as SermonsRouteImport } from './routes/sermons'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TestimoniesRouteImport } from './routes/testimonies'
-import { Route as TestimoniesIdRouteImport } from './routes/testimonies.$id'
-import { Route as ApiPublicTestimonySubmitRouteImport } from './routes/api/public/testimony-submit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -84,17 +82,6 @@ const TestimoniesRoute = TestimoniesRouteImport.update({
   path: '/testimonies',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TestimoniesIdRoute = TestimoniesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => TestimoniesRoute,
-} as any)
-const ApiPublicTestimonySubmitRoute =
-  ApiPublicTestimonySubmitRouteImport.update({
-    id: '/api/public/testimony-submit',
-    path: '/api/public/testimony-submit',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -108,9 +95,7 @@ export interface FileRoutesByFullPath {
   '/prayer': typeof PrayerRoute
   '/sermons': typeof SermonsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/testimonies': typeof TestimoniesRouteWithChildren
-  '/testimonies/$id': typeof TestimoniesIdRoute
-  '/api/public/testimony-submit': typeof ApiPublicTestimonySubmitRoute
+  '/testimonies': typeof TestimoniesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -124,9 +109,7 @@ export interface FileRoutesByTo {
   '/prayer': typeof PrayerRoute
   '/sermons': typeof SermonsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/testimonies': typeof TestimoniesRouteWithChildren
-  '/testimonies/$id': typeof TestimoniesIdRoute
-  '/api/public/testimony-submit': typeof ApiPublicTestimonySubmitRoute
+  '/testimonies': typeof TestimoniesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -141,9 +124,7 @@ export interface FileRoutesById {
   '/prayer': typeof PrayerRoute
   '/sermons': typeof SermonsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/testimonies': typeof TestimoniesRouteWithChildren
-  '/testimonies/$id': typeof TestimoniesIdRoute
-  '/api/public/testimony-submit': typeof ApiPublicTestimonySubmitRoute
+  '/testimonies': typeof TestimoniesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,8 +141,6 @@ export interface FileRouteTypes {
     | '/sermons'
     | '/sitemap.xml'
     | '/testimonies'
-    | '/testimonies/$id'
-    | '/api/public/testimony-submit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -176,8 +155,6 @@ export interface FileRouteTypes {
     | '/sermons'
     | '/sitemap.xml'
     | '/testimonies'
-    | '/testimonies/$id'
-    | '/api/public/testimony-submit'
   id:
     | '__root__'
     | '/'
@@ -192,8 +169,6 @@ export interface FileRouteTypes {
     | '/sermons'
     | '/sitemap.xml'
     | '/testimonies'
-    | '/testimonies/$id'
-    | '/api/public/testimony-submit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -208,8 +183,7 @@ export interface RootRouteChildren {
   PrayerRoute: typeof PrayerRoute
   SermonsRoute: typeof SermonsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  TestimoniesRoute: typeof TestimoniesRouteWithChildren
-  ApiPublicTestimonySubmitRoute: typeof ApiPublicTestimonySubmitRoute
+  TestimoniesRoute: typeof TestimoniesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -298,34 +272,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestimoniesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/testimonies/$id': {
-      id: '/testimonies/$id'
-      path: '/$id'
-      fullPath: '/testimonies/$id'
-      preLoaderRoute: typeof TestimoniesIdRouteImport
-      parentRoute: typeof TestimoniesRoute
-    }
-    '/api/public/testimony-submit': {
-      id: '/api/public/testimony-submit'
-      path: '/api/public/testimony-submit'
-      fullPath: '/api/public/testimony-submit'
-      preLoaderRoute: typeof ApiPublicTestimonySubmitRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
-
-interface TestimoniesRouteChildren {
-  TestimoniesIdRoute: typeof TestimoniesIdRoute
-}
-
-const TestimoniesRouteChildren: TestimoniesRouteChildren = {
-  TestimoniesIdRoute: TestimoniesIdRoute,
-}
-
-const TestimoniesRouteWithChildren = TestimoniesRoute._addFileChildren(
-  TestimoniesRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -339,8 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrayerRoute: PrayerRoute,
   SermonsRoute: SermonsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  TestimoniesRoute: TestimoniesRouteWithChildren,
-  ApiPublicTestimonySubmitRoute: ApiPublicTestimonySubmitRoute,
+  TestimoniesRoute: TestimoniesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

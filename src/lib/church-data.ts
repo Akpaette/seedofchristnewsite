@@ -17,6 +17,8 @@ export const APP_LINKS = {
   ios: "https://apps.apple.com/us/app/seed-of-christ-golden-church/id6797294392",
 };
 
+export const TESTIMONY_EMAIL = "testimonies@seedofchrist.org";
+
 export const SOCIAL_LINKS = {
   facebook: {
     name: "Facebook",
