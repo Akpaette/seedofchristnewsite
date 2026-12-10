@@ -122,7 +122,7 @@ function BranchesPage() {
               {b.country ? ` · ${b.country}` : ""}
             </div>
             <p className="mt-2 text-sm">Service: {BRANCH_SERVICE_TIME}</p>
-            <a href={`mailto:${BRANCH_CONTACT_EMAIL}`} className="font-label mt-4 inline-flex min-h-11 items-center gap-2 text-xs font-semibold uppercase text-golddeep underline underline-offset-4"><Mail size={15} aria-hidden="true" />Email church office</a>
+            <a href={`mailto:${BRANCH_CONTACT_EMAIL}`} className="mt-4 inline-flex min-h-11 items-center gap-2 break-all text-sm font-medium text-golddeep underline underline-offset-4"><Mail size={15} aria-hidden="true" />{BRANCH_CONTACT_EMAIL}</a>
             {BRANCH_COORDINATES[b.name] ? (
               <button type="button" onClick={() => setSelectedName(b.name)} className="font-label mt-5 inline-flex min-h-11 items-center gap-2 border border-ink px-4 py-2 text-xs font-semibold uppercase transition-colors hover:bg-ink hover:text-porcelain"><LocateFixed size={15} /> Show on map</button>
             ) : <p className="font-label mt-5 text-[0.68rem] uppercase text-foreground/50">Verified map position pending</p>}

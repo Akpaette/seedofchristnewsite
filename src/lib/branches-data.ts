@@ -110,7 +110,6 @@ function stateKey(value: string) {
 const CANONICAL_STATES = new Map<string, string>(NIGERIAN_STATES.map((state) => [stateKey(state), state]));
 CANONICAL_STATES.set("fct", "Federal Capital Territory");
 CANONICAL_STATES.set("abuja", "Federal Capital Territory");
-CANONICAL_STATES.set("oyostae", "Oyo");
 
 /** Exact dictionary normalization; no substring or partial-name matches. */
 export function normalizeState(value: string | null | undefined): string | null {

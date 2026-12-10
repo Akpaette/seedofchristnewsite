@@ -8,7 +8,7 @@ import { SocialLinks } from "@/components/site/SocialLinks";
 
 const TITLE = "Contact — Seed of Christ Golden Church Worldwide";
 const DESCRIPTION =
-  "Reach the Seed of Christ Golden Church Worldwide office in Ibadan, or our London branch, by phone or email.";
+  "Reach the Seed of Christ Golden Church Worldwide office in Ibadan, or ask the church office to direct your branch enquiry.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -69,14 +69,8 @@ function ContactPage() {
               46 Queensway Road, Enfield Town, United Kingdom
             </p>
             <p className="mt-2 flex gap-2 text-sm">
-              <Phone size={16} className="mt-0.5 shrink-0" />
-              <a href="tel:+447925749747">+44 7925 749747</a>
-            </p>
-            <p className="mt-2 flex gap-2 text-sm">
               <Mail size={16} className="mt-0.5 shrink-0" />
-              <a href="mailto:Seedofchristlondon@yahoo.com">
-                Seedofchristlondon@yahoo.com
-              </a>
+              <a href="mailto:admin@seedofchrist.org">admin@seedofchrist.org</a>
             </p>
           </div>
         </div>

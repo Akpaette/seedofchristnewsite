@@ -3,14 +3,14 @@ import { BRANCH_CONTACT_EMAIL, BRANCHES, BRANCH_SERVICE_TIME, branchState, norma
 import { nextOccurrence } from "../src/lib/event-recurrence.ts";
 import { getUpNext } from "../src/lib/events-up-next.ts";
 import { DOLLAR_DONATION_ACCOUNT, GIVING_ACCOUNTS } from "../src/lib/giving-data.ts";
-import { TESTIMONY_EMAIL } from "../src/lib/church-data.ts";
+import { APP_LINKS, TESTIMONY_EMAIL } from "../src/lib/church-data.ts";
 
 describe("confirmed church details", () => {
   it("keeps all 67 unique branches available in alphabetical order", () => {
     expect(BRANCHES).toHaveLength(67);
     expect(new Set(BRANCHES.map((branch) => branch.name)).size).toBe(67);
     const sorted = sortBranches(BRANCHES);
-    expect(sorted[0]?.name).toBe("Abule Egba");
+    expect(sorted[0]?.name).toBe("Abuja Branch 1");
     expect(sorted.at(-1)?.name).toBe("Yemetu");
   });
 
@@ -19,6 +19,7 @@ describe("confirmed church details", () => {
     expect(normalizeState("Federal Capital Territory")).toBe("Federal Capital Territory");
     expect(normalizeState("FCT")).toBe("Federal Capital Territory");
     expect(normalizeState("Lagosian")).toBeNull();
+    expect(normalizeState("Oyo Stae")).toBeNull();
   });
 
   it("leaves the UK branch international and branches without a state unassigned", () => {
@@ -48,6 +49,11 @@ describe("confirmed church details", () => {
   it("keeps testimony email as the reviewed, email-only destination", () => {
     expect(TESTIMONY_EMAIL).toBe("testimonies@seedofchrist.org");
   });
+
+  it("uses the exact church app store destinations", () => {
+    expect(APP_LINKS.android).toBe("https://play.google.com/store/apps/details?id=com.churchcast.scgc");
+    expect(APP_LINKS.ios).toBe("https://apps.apple.com/us/app/seed-of-christ-golden-church/id6797294392");
+  });
 });
 
 describe("recurring events in West Africa Time", () => {
@@ -64,7 +70,7 @@ describe("recurring events in West Africa Time", () => {
   });
 
   it("handles last-weekend and first/second Friday month boundaries", () => {
-    const now = new Date("2026-12-07T07:45:00.000Z");
+    const now = new Date("2026-12-15T07:45:00.000Z");
     expect(nextOccurrence("last-weekend", now).toISOString()).toBe("2026-12-25T23:00:00.000Z");
     expect(nextOccurrence("first-friday", now).toISOString()).toBe("2026-12-31T23:00:00.000Z");
     expect(nextOccurrence("second-friday", now).toISOString()).toBe("2027-01-07T23:00:00.000Z");
